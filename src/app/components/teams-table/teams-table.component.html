@@ -1,0 +1,29 @@
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Fondation</th>
+        <th scope="col">Players Info</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of teamTab">
+        <th scope="row">{{m._id}}</th>
+        <td>{{m.name}}</td>
+        <td>{{m.owner}}</td>
+        <td>{{m.fondation}}</td>
+        <td>
+      <ul *ngIf="m.playersId && m.playersId.length >0">
+        <li *ngFor="let p of m.playersId">{{p.name}} || {{p.position}} || {{p.age}} || {{p.nbr}} </li>  </ul>
+        </td>
+        <td>
+          <button class="btn btn-info mr-2" (click)="gotoInfo(m._id)">Info</button>
+          <button class="btn btn-warning mr-2" (click)="gototEditTeam(m._id)">Edit</button>
+          <button class="btn btn-danger mr-2" (click)="deleteTeam(m._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>

@@ -1,0 +1,43 @@
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">S1</th>
+        <th scope="col">S2</th>
+        <th scope="col">T1</th>
+        <th scope="col">T2</th>
+        <th scope="col">Result</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of matchesTab">
+        <th scope="row">{{m._id}}</th>
+        <td>{{m.scoreOne}}</td>
+        <td>{{m.scoreTow}}</td>
+        <td>
+         <span [ngStyle]="{color: scorColor(m.scoreOne , m.scoreTow)}"> 
+          {{m.teamsOne}}</span>
+    
+     </td>
+        <td>
+          <span [ngStyle]="{color: scorColor(m.scoreTow , m.scoreOne)}">
+            {{m.teamsTow}}</span>
+        </td>
+        <td>
+          <span *ngIf="m.scoreOne > m.scoreTow || m.scoreOne < m.scoreTow || m.scoreOne == m.scoreTow" 
+            [ngClass]="{
+            win : m.teamsOne,
+            loss:m.teamsOne,  
+            draw: m.teamsOne
+          }"></span>
+        </td>
+        <td>
+          <button class="btn btn-info mr-2" (click)="gotoInfo(m._id)">Info</button>
+          <button class="btn btn-warning mr-2" (click)="gotoEditMatche(m._id)">Edit</button>
+          <button class="btn btn-danger mr-2" (click)="deleteMatche(m._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  

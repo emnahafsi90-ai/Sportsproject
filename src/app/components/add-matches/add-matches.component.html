@@ -1,0 +1,46 @@
+<app-banner title="Add Match"></app-banner>
+  
+  <div class="site-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-7">
+          <form #matchForm="ngForm" (ngSubmit)="addmatch()">
+            <div class="form-group">
+              <input type="text" [(ngModel)]="obj.teamsOne"  name="teamsOne" class="form-control" placeholder="teams one">
+            </div>
+            <div class="form-group">
+              <input type="text"  [(ngModel)]="obj.teamsTow" name="teamsTwo" class="form-control" placeholder="teams two">
+            </div>
+            <div class="form-group">
+              <input type="number" [(ngModel)]="obj.scoreOne" name="scoreOne" class="form-control" placeholder="score one">
+            </div>
+            <div class="form-group">
+              <input type="number" [(ngModel)]="obj.scoreTow"  name="scoreTow" class="form-control" placeholder="score two">
+            </div>
+            <div class="form-group">
+              <input type="submit" class="btn btn-primary py-3 px-5" value="add">
+            </div>
+          </form>  
+        </div>
+        <div class="col-lg-4 ml-auto">
+          
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <strong class="text-white d-block">Address</strong>
+              Urbain Nord. <br> Tunis Tunisia
+            </li>
+            <li class="mb-2">
+              <strong class="text-white d-block">Email</strong>
+              <a href="#">info&#64;unslate.co</a>
+            </li>
+            <li class="mb-2">
+              <strong class="text-white d-block">
+                Phone
+              </strong>
+              <a href="#">+216 041 530 </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>

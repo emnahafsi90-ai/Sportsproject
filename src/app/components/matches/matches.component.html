@@ -1,0 +1,5 @@
+<app-banner title="All Match"></app-banner>
+  
+  <div *ngFor="let x of matchTab">
+<app-result [obj]="x" (matchToSend)="updateToMatch($event)"></app-result>
+</div>

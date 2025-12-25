@@ -1,0 +1,29 @@
+<table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Id</th>
+        <th scope="col">Name</th>
+        <th scope="col">Age</th>
+        <th scope="col">Position</th>
+        <th scope="col">Nbr</th>
+        <th scope="col">Team Info</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let x of playerTab">
+        <th scope="row">{{x._id}}</th>
+        <td>{{x.name}}</td>
+        <td>{{x.age}}</td>
+        <td>{{x.position}}</td>
+        <td>{{x.nbr}}</td>
+        <td>{{x.nbr}}</td>
+        <td>{{x.tId.name}} || {{x.tId.owner}} || {{x.tId.fondation}}</td>
+        <td>
+          <button class="btn btn-info mr-2" >Info</button>
+          <button class="btn btn-warning mr-2" (click)="gotoEditPlayer(x._id)">Edit</button>
+          <button class="btn btn-danger mr-2" (click)="deletePlayer(x._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>

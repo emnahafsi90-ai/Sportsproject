@@ -1,0 +1,11 @@
+.win{
+    color: green;
+}
+
+.loss{
+    color: red;
+}
+
+.draw{
+    color: blue;
+}
